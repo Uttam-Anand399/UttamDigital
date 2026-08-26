@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    color: #0a1a3f;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  ::selection {
+    background-color: #1f4ef5;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-electric-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-electric-600/20 transition-all duration-200 hover:bg-electric-700 hover:shadow-xl hover:shadow-electric-600/30 focus:outline-none focus:ring-4 focus:ring-electric-500/30 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy-200 bg-white px-6 py-3 text-base font-semibold text-navy-900 transition-all duration-200 hover:border-navy-300 hover:bg-navy-50 focus:outline-none focus:ring-4 focus:ring-navy-200 active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3 text-base font-semibold text-navy-900 shadow-lg shadow-gold-500/20 transition-all duration-200 hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus:outline-none focus:ring-4 focus:ring-gold-400/30 active:scale-[0.98];
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-base font-semibold text-white shadow-lg shadow-[#25D366]/20 transition-all duration-200 hover:bg-[#1da851] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 active:scale-[0.98];
+  }
+
+  .card-premium {
+    @apply rounded-2xl border border-navy-100 bg-white shadow-card transition-all duration-300 hover:shadow-card-hover hover:border-electric-200;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
